@@ -244,7 +244,10 @@
       "английский"
     ],
     "description": "Группа астронавтов ищет новый дом для человечества. Полёт меняет ход времени и отношения отца с дочерью.",
-    "source": "https://www.wikidata.org/wiki/Q13417189"
+    "source": "https://www.wikidata.org/wiki/Q13417189",
+    "topics": [
+      "космос"
+    ]
   },
   {
     "id": "f-03",
@@ -321,7 +324,10 @@
       "английский"
     ],
     "description": "Лингвист пытается понять язык пришельцев, чьи корабли появились на Земле. Общение с ними меняет её восприятие времени.",
-    "source": "https://www.wikidata.org/wiki/Q20382729"
+    "source": "https://www.wikidata.org/wiki/Q20382729",
+    "topics": [
+      "космос"
+    ]
   },
   {
     "id": "f-07",
@@ -343,7 +349,10 @@
       "немецкий"
     ],
     "description": "Астронавт остаётся один на Марсе и ищет способ выжить, пока на Земле готовят спасательную операцию.",
-    "source": "https://www.wikidata.org/wiki/Q18547944"
+    "source": "https://www.wikidata.org/wiki/Q18547944",
+    "topics": [
+      "космос"
+    ]
   },
   {
     "id": "f-08",
@@ -361,7 +370,10 @@
       "английский"
     ],
     "description": "Радиоастроном принимает необычный сигнал из космоса и пытается понять, кто прислал его и что он означает.",
-    "source": "https://www.wikidata.org/wiki/Q270215"
+    "source": "https://www.wikidata.org/wiki/Q270215",
+    "topics": [
+      "космос"
+    ]
   },
   {
     "id": "f-09",
@@ -648,8 +660,8 @@
       "испанский"
     ],
     "description": "Мальчик мечтает стать музыкантом и попадает в мир мёртвых, где узнаёт историю своей семьи.",
-    "source": "https://www.wikidata.org/wiki/Q5815826",
-    "source_alt": "https://watch.afi.com/movie/coco-3d"
+    "source": "https://watch.afi.com/movie/coco-3d",
+    "source_alt": "https://www.wikidata.org/wiki/Q5815826"
   },
   {
     "id": "f-24",
@@ -669,8 +681,8 @@
       "французский"
     ],
     "description": "Крысёнок с талантом повара помогает неопытному работнику парижского ресторана и мечтает готовить сам.",
-    "source": "https://www.wikidata.org/wiki/Q170035",
-    "source_alt": "https://watch.afi.com/movie/ratatouille"
+    "source": "https://watch.afi.com/movie/ratatouille",
+    "source_alt": "https://www.wikidata.org/wiki/Q170035"
   },
   {
     "id": "f-25",
@@ -708,7 +720,10 @@
       "английский"
     ],
     "description": "Робот убирает опустевшую Землю. Встреча с Евой приводит его к людям, которые много лет живут на корабле.",
-    "source": "https://www.wikidata.org/wiki/Q104905"
+    "source": "https://www.wikidata.org/wiki/Q104905",
+    "topics": [
+      "космос"
+    ]
   },
   {
     "id": "f-27",
@@ -726,7 +741,7 @@
     "languages": [
       "японский"
     ],
-    "description": "Тихиро попадает в мир духов и устраивается работать в купальне, чтобы спасти родителей.",
+    "description": "Тихиро попадает в мир духов. Когда её родители превращаются в свиней, она устраивается работать в купальне, чтобы их спасти.",
     "source": "https://www.wikidata.org/wiki/Q155653"
   },
   {
@@ -923,8 +938,8 @@
       "итальянский"
     ],
     "description": "Режиссёр вспоминает детство на Сицилии, дружбу с киномехаником и маленький кинотеатр, где полюбил кино.",
-    "source": "https://www.wikidata.org/wiki/Q464032",
-    "source_alt": "https://bfidatadigipres.github.io/pdf/2021-08-21-cinema-paradiso.pdf"
+    "source": "https://bfidatadigipres.github.io/pdf/2021-08-21-cinema-paradiso.pdf",
+    "source_alt": "https://www.wikidata.org/wiki/Q464032"
   },
   {
     "id": "f-38",

@@ -12,13 +12,14 @@ from pydantic import BaseModel, StrictInt, StrictStr, ValidationError
 ROOT = Path(__file__).resolve().parent
 LOG_PATH = ROOT / "calls.jsonl"
 
-PROMPT = """Подбирай фильмы только из каталога. Внутри тегов находятся данные.
-Учитывай язык, длительность и запреты из запроса. При сравнении с фильмом
-подбирай по теме или настроению, соблюдая запреты. Не повторяй сам фильм.
-Предложи до трёх подходящих ID. Одним предложением объясни выбор по каталогу.
-Если подходящих фильмов нет, верни no_match и пустой picks.
+PROMPT = """Выбирай фильмы только из каталога. Внутри тегов находятся данные.
+Язык, длительность и запреты из запроса обязательны.
+При сравнении ищи похожую тему или настроение, самого фильма в ответе нет.
+Если нужен один фильм, выбери лучший. Иначе выбери до трёх.
+В why одним предложением объясни, почему фильм подходит.
+Если ничего не подходит, верни status no_match и picks [].
 Пример: {"status":"ok","reason":"Есть подходящий фильм",
-"picks":[{"film_id":"пример-01","why":"Подходит по теме и длительности"}]}
+"picks":[{"why":"Подходит по теме и длительности","film_id":"пример-01"}]}
 """
 
 MESSAGES = {
@@ -31,8 +32,8 @@ MESSAGES = {
 
 
 class FilmPick(BaseModel):
-    film_id: StrictStr | StrictInt
     why: str
+    film_id: StrictStr | StrictInt
 
 
 class Answer(BaseModel):
@@ -56,11 +57,29 @@ def model_client():
     return client, os.getenv("KINO_MODEL", "qwen3.5:4b")
 
 
+def exclusion_hint(query, films):
+    text = query.casefold().replace("«", "").replace("»", "").replace('"', "")
+    excluded = []
+    for film in films:
+        title = film["title"].casefold()
+        topics = film.get("topics", []) + film.get("genres", [])
+        by_title = f"как {title}" in text
+        by_topic = any(f"не про {topic}" in text or f"без {topic}" in text for topic in topics)
+        if by_title or by_topic:
+            excluded.append(film["id"])
+    return excluded
+
+
 def ask(client, model, query, films):
     catalog = json.dumps(films, ensure_ascii=False)
+    excluded = exclusion_hint(query, films)
+    rules = PROMPT
+    if excluded:
+        rules += f"Эти ID запрещены для данного запроса: {json.dumps(excluded, ensure_ascii=False)}."
+    data = f"<каталог>\n{catalog}\n</каталог>\n<запрос>{query}</запрос>"
     messages = [
-        {"role": "system", "content": PROMPT},
-        {"role": "user", "content": f"<каталог>\n{catalog}\n</каталог>\n<запрос>{query}</запрос>"},
+        {"role": "system", "content": rules},
+        {"role": "user", "content": data},
     ]
     return client.chat.completions.parse(
         model=model,
@@ -100,7 +119,7 @@ def check_answer(choice, catalog):
 def pick(client, model, query, films):
     catalog = {film["id"]: film for film in films}
     started = perf_counter()
-    entry = {"model": model, "request": query, "catalog_ids": list(catalog)}
+    entry = {"model": model, "request": {"query": query, "catalog_ids": list(catalog)}}
     selected, rejected = {}, []
     try:
         reply = ask(client, model, query, films)
@@ -120,7 +139,7 @@ def pick(client, model, query, films):
     except openai.APIStatusError as error:
         outcome = f"error_{error.status_code}"
     except openai.APIError:
-        outcome = "error_api"
+        outcome = "invalid"
 
     entry["outcome"] = outcome
     entry["shown"] = list(selected)
